@@ -888,7 +888,7 @@ function paint(){
  let areaPaths='',lines='',tags=''
  regions.forEach((r,i)=>{
  const [x,y,t]=geo.points[i],l=t<0,X=l?-20:399,Y=Math.abs(t),on=r===chosen,n=vals[i],alt=r+' '+n+unit,accent=on?'#e9701a':'#99aec6'
- areaPaths+='<path data-loc="'+r+'" d="'+geo.paths[i]+'" fill="'+color(n)+'" stroke="white" stroke-width="1.35"><meta name="description" content="AI 스타펠로우십 2025~2026년 27개 과제의 대학, 연구책임자, 지역별 분포와 연구 주제를 탐색합니다."><title>'+alt+'</title></path>'
+ areaPaths+='<path data-loc="'+r+'" d="'+geo.paths[i]+'" fill="'+color(n)+'" stroke="white" stroke-width="1.35"><title>'+alt+'</title></path>'
  lines+='<polyline points="'+x+','+y+' '+(i===13?'123,158 ':i===12?'135,207 ':'')+(l?94:399)+','+Y+'" fill="none" stroke="'+accent+'" stroke-width="'+(on?2:1.2)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(on?6:3.5)+'" fill="'+(on?accent:'#234e87')+'" stroke="white" stroke-width="1.6"/>'
  tags+='<g role="button" data-loc="'+r+'" aria-label="'+alt+'" tabindex="0" aria-pressed="'+on+'" transform="translate('+X+' '+Y+')"><rect width="114" height="38" y="-19" rx="10" fill="'+(on?'#fff3e7':'white')+'" stroke="'+(on?accent:'#cfdced')+'" stroke-width="'+(on?2:1.1)+'"/><text y="6" x="10" fill="#253b59" font-size="17" font-weight="650">'+r+'</text><text x="104" y="6" font-size="17" text-anchor="end" font-weight="750" fill="'+(on?'#b54b09':n?'#155ec2':'#788aa0')+'">'+n+(metric===2?'억':unit)+'</text></g>'
  })
